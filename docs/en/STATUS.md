@@ -12,13 +12,17 @@
   aligned with `config.yaml`.
 - Version aligned across `config.yaml`, `package.json`, the interface footer, `gateway.mjs`,
   `application.mjs`, the startup log and `CHANGELOG.md`.
+- CI green on GitHub for the 0.7.0 commit, publish workflow completed for `aarch64` and `amd64`
+  with tags `0.7.0` and `latest`, release `v0.7.0` published with the source zip and its checksum.
 
 ## Not verified yet
 
 - One-click installation from the add-on store on a clean Home Assistant, including the GHCR pull.
 - Update from 0.6.0 with real chats, photos and trash.
 - Safari and a physical iPhone after 0.7.0: panel, photo upload, keyboard, zoom, swipe.
-- GHCR packages must be public, otherwise installation asks for credentials.
+- GHCR packages are private on first push (anonymous access returns `401`). Make
+  `opencode-ha-aarch64` and `opencode-ha-amd64` public in GitHub → Packages → Package settings →
+  Change visibility, otherwise the one-click install asks for credentials.
 - The `my.home-assistant.io` badge must be opened once to confirm the repository URL.
 
 ## Known limits

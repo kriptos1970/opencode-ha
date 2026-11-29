@@ -12,6 +12,9 @@
 | Asset dello store | `icon.png` 128×128 e `logo.png` 250×100 generati da `scripts/make-brand-assets.py`. |
 | Opzioni | `translations/it.yaml` e `translations/en.yaml` allineate alle chiavi di `config.yaml`. |
 | Versione | Allineata in `config.yaml`, `package.json`, footer, `gateway.mjs`, `application.mjs`, log di avvio e `CHANGELOG.md`. |
+| CI su GitHub | Job *Tests and release checks* verde sul commit della 0.7.0. |
+| Immagini GHCR | Workflow *Publish add-on images* completato per `aarch64` e `amd64`, tag `0.7.0` e `latest`. |
+| Release | Tag `v0.7.0` pubblicato con `opencode-ha-0.7.0.zip` (110 KB) e `.sha256`, note prese dal CHANGELOG. |
 
 ## Cosa manca prima di dichiararla matura
 
@@ -20,7 +23,7 @@
 - **Aggiornamento dalla 0.6.0** con dati reali: chat, foto e cestino devono restare intatti.
 - **Safari e iPhone fisico** dopo la 0.7.0: apertura del pannello, invio di una foto, tastiera,
   zoom e gesti di swipe. Le catture headless non sostituiscono questa prova.
-- **Package GHCR pubblici**: se restano privati l’installazione chiede credenziali.
+- **Package GHCR pubblici**: al primo push i package nascono privati e l’accesso anonimo risponde `401`. Vanno resi pubblici da GitHub → Packages → *opencode-ha-aarch64* e *opencode-ha-amd64* → Package settings → Change visibility. Senza questo passaggio l’installazione in un clic chiede credenziali.
 - **Badge del repository**: il link `my.home-assistant.io` va aperto una volta per confermare che
   l’URL sia codificato correttamente e che il dialogo del repository compaia.
 
