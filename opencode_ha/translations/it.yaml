@@ -1,0 +1,28 @@
+configuration:
+  admin_user_ids:
+    name: Amministratori dell’app
+    description: Identificativi degli utenti Home Assistant autorizzati a gestire accessi e diagnostica. Non usare il nome utente.
+  installation_action:
+    name: Scelta per il primo avvio
+    description: Lasciare ask finché non è stato chiesto se conservare i dati. fresh_0_5_0 salva un backup dei dati 0.4.x e prepara uno spazio nuovo; fresh_0_5_0_no_backup cancella i dati una sola volta senza backup. Le modalità fresh_0_4_* restano accettate solo per compatibilità.
+  opencode_go_api_key:
+    name: API key OpenCode Go
+    description: Incolla soltanto la chiave del tuo abbonamento Go. I modelli e i loro limiti vengono caricati dal catalogo OpenCode. La chiave resta sul server.
+  default_model:
+    name: Modello dell’assistente
+    description: Scegli dall’elenco il modello usato da tutte le chat. La lista è aggiornata alla release dell’add-on; auto usa il primo modello disponibile.
+  max_concurrent_requests:
+    name: Richieste AI contemporanee
+    description: Lasciare 1 per contenere il consumo di memoria. Le altre richieste ricevono un invito a riprovare.
+  web_search_provider:
+    name: Ricerca web
+    description: Scegli un provider per attivare lo strumento di ricerca. none disattiva la ricerca. Tavily richiede una chiave gratuita; DuckDuckGo funziona senza chiave ma è meno affidabile.
+  web_search_api_key:
+    name: Chiave della ricerca web
+    description: Chiave del provider scelto. Non serve per none o duckduckgo. Resta nelle opzioni protette dell’add-on.
+  web_search_results:
+    name: Risultati per ricerca
+    description: Numero massimo di risultati restituiti al modello, da 1 a 8.
+  providers:
+    name: Altri servizi AI (avanzato)
+    description: Configurazione comune gestita dall’amministratore. Ogni servizio richiede id, nome, tipo, API key e modelli. base_url è obbligatorio per custom compatibile OpenAI. Riavviare dopo le modifiche.

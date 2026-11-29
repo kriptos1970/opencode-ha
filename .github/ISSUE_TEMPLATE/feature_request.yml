@@ -1,0 +1,56 @@
+name: Feature request
+description: Suggest a new function or an improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check ROADMAP.md first: the item may already be planned or explicitly out of scope.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Chat and streaming
+        - Photos and media
+        - Markdown, links and images
+        - Web search
+        - Model and provider configuration
+        - Users and access
+        - Trash and history
+        - Add-on options or reset
+        - Interface on phone
+        - Internationalization
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked ROADMAP.md and existing issues.
+          required: true
+        - label: This request does not ask for shell, filesystem or project tools, which are out of scope by design.
+          required: true

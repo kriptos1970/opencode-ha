@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests and release checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: opencode_ha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: opencode_ha/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Syntax check
+        run: for file in *.mjs; do node --check "$file"; done
+      - name: Release and asset checks
+        working-directory: .
+        run: node scripts/verify-release.mjs
+      - name: Run tests
+        run: npm test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-output
+          path: opencode_ha/npm-debug.log
+          if-no-files-found: ignore

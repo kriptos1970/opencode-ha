@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/kriptos1970/opencode-ha/blob/main/docs/README.md
+    about: Installation, options, data locations and security invariants.
+  - name: Add-on options
+    url: https://github.com/kriptos1970/opencode-ha/blob/main/opencode_ha/DOCS.md
+    about: Every option of the add-on, in the order shown in Home Assistant.
+  - name: Report a security vulnerability
+    url: https://github.com/kriptos1970/opencode-ha/security/advisories/new
+    about: Please report security problems privately, not in a public issue.

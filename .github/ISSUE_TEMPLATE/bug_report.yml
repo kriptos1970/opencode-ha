@@ -1,0 +1,107 @@
+name: Bug report
+description: Report something that does not work as expected
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Do not include API keys, Home Assistant tokens, chat content or photos from a real installation.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the panel from the Home Assistant sidebar
+        2. Send ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Chat and streaming
+        - Photos and media
+        - Markdown, links and images
+        - Web search
+        - Model and provider configuration
+        - Users and access
+        - Trash and history
+        - Add-on options or reset
+        - Interface on phone
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Add-on version
+      placeholder: "0.7.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Home Assistant version, browser or app, device, and whether the panel is opened through Ingress.
+      placeholder: "HA 2026.x, Safari, iPhone 17 Pro"
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: AI provider
+      options:
+        - OpenCode Go
+        - OpenAI
+        - Anthropic
+        - Google
+        - OpenRouter
+        - Custom (OpenAI compatible)
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: search
+    attributes:
+      label: Web search provider
+      options:
+        - None
+        - Tavily
+        - Brave
+        - Exa
+        - DuckDuckGo
+        - Not sure
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant add-on log or screenshots
+      description: Remove keys, URLs with credentials and personal data before pasting.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I removed credentials and personal data from the report.
+          required: true

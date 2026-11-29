@@ -1,0 +1,16 @@
+# Runtime and dependencies
+node_modules/
+
+# Scratch and internal material, never distributed
+backup/
+work/
+
+# Release artifacts are built by CI, not committed
+releases/
+
+# macOS
+.DS_Store
+
+# Local test data
+.data/
+*.log

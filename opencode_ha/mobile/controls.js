@@ -1,0 +1,53 @@
+// Shared anchored surfaces. No document scrolling, viewport correction or dependencies.
+export function placePopover(anchor,viewport,size){
+ const gap=6,edge=8,leftEdge=viewport.left+edge,rightEdge=viewport.left+viewport.width-edge,topEdge=viewport.top+edge,bottomEdge=viewport.top+viewport.height-edge;
+ const width=Math.min(Math.max(size.width,Math.min(240,viewport.width-16)),viewport.width-16);
+ const below=Math.max(0,bottomEdge-anchor.bottom-gap),above=Math.max(0,anchor.top-gap-topEdge),up=below<Math.min(size.height,240)&&above>below;
+ const height=Math.min(size.height,Math.max(0,bottomEdge-topEdge),up?above:below);
+ return {left:Math.max(leftEdge,Math.min(anchor.right-width,rightEdge-width)),top:Math.max(topEdge,Math.min(up?anchor.top-gap-height:anchor.bottom+gap,bottomEdge-height)),width,maxHeight:Math.max(44,height)};
+}
+export function installControls(){
+ if(!('showPopover' in HTMLElement.prototype))return {refresh(){},setHidden(select,hidden){select.hidden=hidden;},close(){document.querySelector('dialog.menu-surface[open]')?.close();},menu(element,trigger){element.showModal();element.onclick=event=>{if(event.target===element)element.close();};}};
+ let active,frame=0;
+ const enhanced=new Map();
+ function close(restore=true){if(!active)return;const old=active;active=null;cancelAnimationFrame(frame);frame=0;old.cleanup?.();old.element.hidePopover();if(old.disposable){old.element.remove();old.trigger.removeAttribute('aria-controls');}old.trigger.setAttribute('aria-expanded','false');old.trigger.removeAttribute('aria-activedescendant');if(restore&&old.trigger.isConnected)old.trigger.focus({preventScroll:true});}
+ function position(){if(!active)return;const {element,trigger,kind}=active;if(!trigger.isConnected||!trigger.getClientRects().length){close(false);return;}const vv=window.visualViewport,viewport={left:vv?.offsetLeft||0,top:vv?.offsetTop||0,width:vv?.width||innerWidth,height:vv?.height||innerHeight};element.style.maxHeight='none';const bounds=trigger.getBoundingClientRect(),layout=placePopover(bounds,viewport,{width:kind==='menu'?280:Math.max(260,bounds.width),height:Math.min(element.scrollHeight,440)});Object.assign(element.style,{left:layout.left+'px',top:layout.top+'px',width:layout.width+'px',maxHeight:layout.maxHeight+'px'});}
+ function queuePosition(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;position();});}
+ function activate(element,trigger,kind,disposable=false){
+  close(false);element.setAttribute('popover','manual');active={element,trigger,kind,disposable};trigger.setAttribute('aria-expanded','true');if(kind==='menu')trigger.setAttribute('aria-controls',element.id);element.showPopover();position();
+  const dialog=trigger.closest('dialog');const onDialogClose=()=>close(false);dialog?.addEventListener('close',onDialogClose);active.cleanup=()=>dialog?.removeEventListener('close',onDialogClose);
+ }
+ document.addEventListener('pointerdown',event=>{if(active&&!active.element.contains(event.target)&&!active.trigger.contains(event.target))close(false);},true);
+ document.addEventListener('keydown',event=>{if(!active)return;if(event.key==='Escape'){event.preventDefault();event.stopPropagation();close();}else if(event.key==='Tab')close();},true);
+ window.addEventListener('resize',queuePosition);window.visualViewport?.addEventListener('resize',queuePosition);window.visualViewport?.addEventListener('scroll',queuePosition);window.addEventListener('orientationchange',()=>close(false));
+ function menu(element,trigger){
+  if(active?.element===element){close();return;}
+  activate(element,trigger,'menu');const items=[...element.querySelectorAll('button')].filter(b=>!b.hidden);let index=items.findIndex(b=>!b.disabled);if(index<0)index=0;
+  const focus=i=>{index=(i+items.length)%items.length;items[index]?.focus({preventScroll:true});};focus(index);
+  element.onkeydown=event=>{if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)){event.preventDefault();focus(event.key==='Home'?0:event.key==='End'?items.length-1:index+(event.key==='ArrowDown'?1:-1));}};
+ }
+ const labels={'project-status':'Visualizza','project-filter':'Progetto','new-chat-project':'Progetto della chat','default-project':'Progetto predefinito','move-project':'Sposta nel progetto',theme:'Tema',font:'Dimensione del testo',model:'Modello della chat',agent:'Modalità'};
+ function enhance(select){
+  if(enhanced.has(select))return;
+  const field=document.createElement('div');field.className='combo';const button=document.createElement('button');button.type='button';button.className='combo-button';button.id=select.id+'-control';button.setAttribute('role','combobox');button.setAttribute('aria-haspopup','listbox');button.setAttribute('aria-expanded','false');
+  const label=document.createElement('span'),value=document.createElement('span'),arrow=document.createElementNS('http://www.w3.org/2000/svg','svg');label.className='combo-label';label.id=select.id+'-label';label.textContent=labels[select.id]||select.getAttribute('aria-label')||'Scegli';value.className='combo-value';value.id=select.id+'-value';arrow.setAttribute('viewBox','0 0 24 24');arrow.setAttribute('aria-hidden','true');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','m7 10 5 5 5-5');arrow.append(path);button.append(label,value,arrow);button.setAttribute('aria-labelledby',label.id+' '+value.id);
+  const parentLabel=select.closest('label');if(parentLabel){parentLabel.replaceWith(field);}else select.replaceWith(field);field.append(button,select);select.hidden=true;
+  const update=()=>{if(!select.hidden)select.hidden=true;value.textContent=select.selectedOptions[0]?.textContent||'Non disponibile';button.disabled=select.disabled||!select.options.length;};update.field=field;enhanced.set(select,update);select.addEventListener('change',update);new MutationObserver(update).observe(select,{childList:true,subtree:true,attributes:true});update();
+  async function open(){
+   if(active?.trigger===button){close();return;}
+   if(select.beforeOpen){button.setAttribute('aria-busy','true');try{await select.beforeOpen();}catch{}finally{button.removeAttribute('aria-busy');}if(!button.isConnected)return;}
+   const panel=document.createElement('div');panel.className='choice-popover anchored-popover';const list=document.createElement('div');list.className='choice-list';list.id=select.id+'-list';list.setAttribute('role','listbox');list.setAttribute('aria-label',label.textContent);button.setAttribute('aria-controls',list.id);let search;
+   if(select.id==='model'&&select.options.length>10){search=document.createElement('input');search.type='search';search.placeholder='Cerca un modello';search.setAttribute('aria-label','Cerca un modello');search.className='choice-search';panel.append(search);}panel.append(list);(button.closest('dialog')||document.body).append(panel);
+   let items=[],index=0,typed='',typedAt=0;
+   function focus(i){if(!items.length)return;index=(i+items.length)%items.length;const item=items[index];item.focus({preventScroll:true});button.setAttribute('aria-activedescendant',item.id);const a=item.getBoundingClientRect(),b=list.getBoundingClientRect();if(a.bottom>b.bottom)list.scrollTop+=a.bottom-b.bottom;else if(a.top<b.top)list.scrollTop-=b.top-a.top;}
+   function draw(){list.replaceChildren();items=[];let previousGroup='';for(const option of select.options){if(option.hidden)continue;const group=option.parentElement.tagName==='OPTGROUP'?option.parentElement.label:'';if(search?.value&&!((option.textContent+' '+group).toLocaleLowerCase().includes(search.value.toLocaleLowerCase())))continue;if(group&&group!==previousGroup){previousGroup=group;const heading=document.createElement('div');heading.className='choice-group';heading.textContent=group;heading.setAttribute('role','presentation');list.append(heading);}const item=document.createElement('button');item.type='button';item.tabIndex=-1;item.id=select.id+'-option-'+items.length;item.className='choice-option'+(option.value==='__manage'?' choice-action':'');item.setAttribute('role','option');item.setAttribute('aria-selected',String(option.value===select.value));item.disabled=option.disabled;const text=document.createElement('span');text.textContent=option.textContent;if(option.dataset.description){const detail=document.createElement('small');detail.className='choice-description';detail.textContent=option.dataset.description;text.append(detail);}const mark=document.createElementNS('http://www.w3.org/2000/svg','svg');mark.setAttribute('viewBox','0 0 24 24');mark.setAttribute('aria-hidden','true');const stroke=document.createElementNS('http://www.w3.org/2000/svg','path');stroke.setAttribute('d',option.value==='__manage'?'M4 6h16M4 12h16M4 18h16':option.value===select.value?'m5 12 4 4L19 6':'');mark.append(stroke);item.append(text,mark);item.onclick=()=>{close(false);select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));update();const openDialog=document.querySelector('dialog[open]');if(button.getClientRects().length&&(!openDialog||openDialog.contains(button)))button.focus({preventScroll:true});};list.append(item);if(!item.disabled)items.push(item);}if(!items.length){const empty=document.createElement('p');empty.className='empty';empty.textContent='Nessuna opzione disponibile.';list.append(empty);}queuePosition();}
+   draw();activate(panel,button,'choice',true);index=Math.max(0,items.findIndex(item=>item.getAttribute('aria-selected')==='true'));focus(index);
+   if(search){search.oninput=draw;search.onkeydown=event=>{if(event.key==='ArrowDown'){event.preventDefault();focus(0);}};}
+   panel.onkeydown=event=>{if(event.target===search)return;if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)){event.preventDefault();focus(event.key==='Home'?0:event.key==='End'?items.length-1:index+(event.key==='ArrowDown'?1:-1));}else if(event.key.length===1&&!event.ctrlKey&&!event.metaKey){const now=Date.now();typed=now-typedAt>700?event.key:typed+event.key;typedAt=now;const found=items.findIndex(item=>item.textContent.toLocaleLowerCase().startsWith(typed.toLocaleLowerCase()));if(found>=0){event.preventDefault();focus(found);}}};
+  }
+  button.onclick=open;button.onkeydown=event=>{if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)){event.preventDefault();open();}};
+ }
+ function refresh(){for(const select of document.querySelectorAll('select'))enhance(select);for(const update of enhanced.values())update();}
+ function setHidden(select,hidden){const update=enhanced.get(select);if(update){update.field.hidden=hidden;if(!select.hidden)select.hidden=true;}else select.hidden=hidden;}
+ refresh();return {refresh,close,menu,setHidden};
+}

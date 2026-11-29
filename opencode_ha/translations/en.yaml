@@ -1,0 +1,28 @@
+configuration:
+  admin_user_ids:
+    name: App administrators
+    description: Home Assistant user IDs allowed to manage access and diagnostics. Do not use the username.
+  installation_action:
+    name: First start choice
+    description: Leave ask until you have decided whether to keep your data. fresh_0_5_0 saves a backup of the 0.4.x data and starts an empty space; fresh_0_5_0_no_backup deletes the data once without a backup. The fresh_0_4_* modes are accepted only for compatibility.
+  opencode_go_api_key:
+    name: OpenCode Go API key
+    description: Paste only the key of your Go subscription. Models and their limits are read from the OpenCode catalogue. The key stays on the server.
+  default_model:
+    name: Assistant model
+    description: Choose the model used by all chats. The list matches this add-on release; auto uses the first available model.
+  max_concurrent_requests:
+    name: Simultaneous AI requests
+    description: Keep 1 to limit memory use. Other requests receive an invitation to retry.
+  web_search_provider:
+    name: Web search
+    description: Choose a provider to enable the search tool. none disables search. Tavily needs a free key; DuckDuckGo works without a key but is less reliable.
+  web_search_api_key:
+    name: Web search key
+    description: Key of the chosen provider. Not needed for none or duckduckgo. It stays in the add-on protected options.
+  web_search_results:
+    name: Results per search
+    description: Maximum number of results returned to the model, from 1 to 8.
+  providers:
+    name: Other AI services (advanced)
+    description: Shared configuration managed by the administrator. Each service needs id, name, type, API key and models. base_url is required for an OpenAI-compatible custom service. Restart after changes.
