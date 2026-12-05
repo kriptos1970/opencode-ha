@@ -7,7 +7,7 @@
 **Private AI chat for every Home Assistant user, in the sidebar.**<br>
 Chats per person, photos from the phone, safe Markdown, optional web search.
 
-[![Release](https://img.shields.io/badge/release-0.7.0-0d9488)](https://github.com/kriptos1970/opencode-ha/releases)
+[![Release](https://img.shields.io/badge/release-0.7.1-0d9488)](https://github.com/kriptos1970/opencode-ha/releases)
 [![CI](https://github.com/kriptos1970/opencode-ha/actions/workflows/ci.yml/badge.svg)](https://github.com/kriptos1970/opencode-ha/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Architectures](https://img.shields.io/badge/arch-aarch64%20%7C%20amd64-lightgrey)
@@ -36,7 +36,8 @@ shell and a filesystem. OpenCode HA is none of them.
 - **Answers that look right.** Headings, tables, code blocks, links, automatic URLs and images are
   rendered from a Markdown parser; raw HTML is never injected.
 - **Search when it helps, not always.** With a Tavily, Brave, Exa or DuckDuckGo key the model gets
-  a `web_search` tool and decides; sources and the images it found appear under the answer.
+  a `web_search` tool, but it calls it only when the answer needs current facts or you ask for a
+  search. Sources and images appear under the answer only when search was actually used.
 - **Keys stay on the server.** Nothing is stored in the browser: no provider key, no Supervisor
   token, no model list with credentials.
 
@@ -92,11 +93,10 @@ is 70–100 MB. `max_concurrent_requests` stays at 1 by default to keep memory f
 
 ## Status, honestly
 
-Version **0.7.0**, in use on a real installation, with 19 test files that need no network and no
-key. What is still open is listed in [ROADMAP.md](ROADMAP.md): the interface is Italian only, and
-0.7.0 needs a field check of the one-click install and of the update from 0.6.0. Manual checks
-for the interface are done in Safari and in the Home Assistant app on a physical iPhone; local
-responsive previews are not a substitute.
+Version **0.7.1**, in use on a real installation, with 19 test files that need no network and no
+key. The packaging field check of the one-click install and of the update from 0.6.0 still applies
+and is listed in [ROADMAP.md](ROADMAP.md). Manual checks for the interface are done in Safari and
+in the Home Assistant app on a physical iPhone; local responsive previews are not a substitute.
 
 ## Documentation
 

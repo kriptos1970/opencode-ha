@@ -40,7 +40,7 @@ const search=createSearch({web_search_provider:'tavily',web_search_api_key:'test
 const models={get:key=>key===model.key?model:null,defaultModel:model.key,all:[model],public:()=>({providers:{all:[{id:'mock',name:'OpenCode Go',models:{vision:{name:'DeepSeek V4.1 Flash',image:true,tools:true},text:{name:'GLM 5.3',image:false,tools:true}}}],connected:['mock']},agents:[],model:model.key})};
 const chat=createChatService({models,store,messages,media,search});
 const chart=await readFile(new URL('./assets/consumi.jpg',import.meta.url));
-const app=createApplication({store,messages,media,chat,search,version:'0.7.0',imageProxy:{get:async()=>({type:'image/jpeg',bytes:chart})}});
+const app=createApplication({store,messages,media,chat,search,version:'0.7.1',imageProxy:{get:async()=>({type:'image/jpeg',bytes:chart})}});
 
 const user=await store.identify({id:'preview',name:'Maurizio'});
 

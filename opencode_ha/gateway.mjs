@@ -38,7 +38,7 @@ export async function createGateway({options,data='/data',store,messages,media,c
   models||=await createModels({options,data:storeData,log});
   chat||=createChatService({models,store,messages,media,search,maxConcurrent:options.max_concurrent_requests||1});
   imageProxy||=await createImageProxy({data:storeData});
-  const app=createApplication({store,messages,media,chat,search,imageProxy,version:'0.7.0'});
+  const app=createApplication({store,messages,media,chat,search,imageProxy,version:'0.7.1'});
   const names=['index.html','app.js','transport.js','session.js','view.js','images.js','style.css','viewport.js','controls.js','preferences.js','swipe.js'];
   const assets=new Map(await Promise.all(names.map(async name=>[name,await readFile(new URL('./mobile/'+name,import.meta.url))])));
   const server=http.createServer(async(req,res)=>{
@@ -81,6 +81,6 @@ export async function createGateway({options,data='/data',store,messages,media,c
 if(process.argv[1]===new URL(import.meta.url).pathname){
   const options=JSON.parse(await readFile('/data/options.json','utf8'));
   const gateway=await createGateway({options});
-  gateway.server.listen(4096,'0.0.0.0',()=>console.log('OpenCode HA 0.7.0: assistente pronto'));
+  gateway.server.listen(4096,'0.0.0.0',()=>console.log('OpenCode HA 0.7.1: assistente pronto'));
   for(const signal of ['SIGTERM','SIGINT'])process.on(signal,async()=>{await gateway.close();process.exit(0);});
 }

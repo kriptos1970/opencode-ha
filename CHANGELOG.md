@@ -4,6 +4,19 @@ Cambiamenti visibili all’utente dell’add-on OpenCode HA. Le versioni seguono
 MAJOR.MINOR.PATCH; il repository e le release sono su
 https://github.com/kriptos1970/opencode-ha .
 
+## 0.7.1 — Ricerca web solo quando serve
+
+- **La ricerca non è più il comportamento predefinito.** L’assistente risponde direttamente per
+  spiegazioni, definizioni, calcoli, codice, riassunti, testi forniti dall’utente, opinioni e
+  conoscenze generali stabili.
+- **Cerca solo se utile o richiesto**: quando la risposta dipende da dati aggiornati (notizie,
+  prezzi, disponibilità, meteo, eventi, versioni di software) oppure quando l’utente chiede
+  esplicitamente di cercare o verificare online. Nel dubbio chiede prima se desidera una ricerca.
+- **Fonti solo quando c’è una ricerca**: link e immagini compaiono sotto la risposta soltanto se il
+  tool è stato davvero usato.
+- **Verifica**: un test controlla le istruzioni di sistema inviate al modello e la descrizione del
+  tool `web_search`.
+
 ## 0.7.0 — Repository pubblico e immagini precompilate
 
 Nessuna modifica al comportamento delle chat. Cambia il modo in cui l’add-on si installa e si

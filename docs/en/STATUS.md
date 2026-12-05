@@ -1,10 +1,13 @@
 # Status
 
-**Version 0.7.0** — 29 November 2026. Summary of [../STATUS.md](../STATUS.md).
+**Version 0.7.1** — 5 December 2026. Summary of [../STATUS.md](../STATUS.md).
 
 ## Verified
 
-- `npm test` green: 19 test files, simulated AI provider, no network and no keys.
+- `npm test` green: 19 test files, simulated AI provider, no network and no keys. The chat test
+  also checks the system instructions and the search tool description.
+- Web search is no longer the default: the model searches only for current facts or on an explicit
+  request, and asks first when unsure.
 - `node --check` on every `.mjs` module.
 - README screenshots captured from the running app with `scripts/preview.mjs` and headless Chrome
   at 1440×900 and 390×844 (2x), with obviously synthetic demo data.
@@ -19,7 +22,9 @@
 
 - One-click installation from the add-on store on a clean Home Assistant, including the GHCR pull.
 - Update from 0.6.0 with real chats, photos and trash.
-- Safari and a physical iPhone after 0.7.0: panel, photo upload, keyboard, zoom, swipe.
+- Safari and a physical iPhone after 0.7.1: panel, photo upload, keyboard, zoom, swipe.
+- 0.7.1 publication: push, the *Publish add-on images* workflow for `aarch64` and `amd64`, then the
+  `v0.7.1` tag with archive and checksum.
 - GHCR packages are private on first push (anonymous access returns `401`). Make
   `opencode-ha-aarch64` and `opencode-ha-amd64` public in GitHub → Packages → Package settings →
   Change visibility, otherwise the one-click install asks for credentials.
@@ -32,4 +37,5 @@
 - No per-user quota or spending view.
 - No chat sharing and no cross-device sync.
 - The search tool has no fallback provider; on 429 the model is told search is unavailable.
+- Search is not called by default: it runs only for current facts or on explicit request.
 - Search images are attached at the end of the answer, not while it streams.

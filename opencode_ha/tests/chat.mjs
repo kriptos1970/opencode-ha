@@ -26,12 +26,15 @@ try{
     const models={get:key=>key===model.key?model:null,defaultModel:model.key,all:[model],public:()=>({providers:{all:[{id:model.providerID,name:'Mock',models:{[model.modelID]:{name:model.name,image:model.image}}}],connected:[model.providerID]},agents:[],model:model.key})};
     return {chat:createChatService({models,store,messages,media,search}),model};
   }
-  const textMock=await mock(({res})=>sse(res,[chunk({content:'Ciao '}),chunk({content:'mondo'}),chunk({},'stop')]));
+  let systemPrompt='';
+  const textMock=await mock(({res,body})=>{systemPrompt=(body.messages||[]).find(item=>item.role==='system')?.content||''; sse(res,[chunk({content:'Ciao '}),chunk({content:'mondo'}),chunk({},'stop')]);});
   try{
     const {chat,model}=await service({key:'mock/fast',providerID:'mock',modelID:'fast',providerName:'Mock',name:'Fast',kind:'compatible',baseURL:textMock.url,apiKey:'test',image:true,context:128000,output:16384,tools:true});
     const row=await store.createChat(user),events=[];
     const done=new Promise(resolve=>{chat.start({user,chat:row,input:{parts:[{type:'text',text:'Ciao'}],model:model.key},onEvent:event=>{events.push(event);if(event.type==='session.idle')resolve();}}).catch(resolve);});
     await Promise.race([done,new Promise((_,reject)=>setTimeout(()=>reject(Error('timeout testo')),5000))]);
+    assert.match(systemPrompt,/non chiamare web_search per ogni domanda/);
+    assert.match(systemPrompt,/chiedi prima se desidera una ricerca web/);
     const rows=await messages.all(row.id);
     assert.deepEqual(rows.map(item=>item.info.role),['user','assistant']);assert.equal(rows[1].parts[0].text,'Ciao mondo');
     assert.equal((await store.chat(user,row.id)).title,'Ciao');
@@ -53,9 +56,9 @@ try{
     assert.equal((await store.state.chats[row.id]).title,'Che cos’è?');
   }finally{imageMock.server.close();}
 
-  let calls=0;
-  const toolMock=await mock(({res})=>{
-    calls++;
+  let calls=0,toolBody=null;
+  const toolMock=await mock(({res,body})=>{
+    calls++;if(calls===1)toolBody=body;
     if(calls===1)sse(res,[chunk({tool_calls:[{index:0,id:'call_1',type:'function',function:{name:'web_search',arguments:'{"query":"prezzo latte"}'}}]}),chunk({},'tool_calls')]);
     else sse(res,[chunk({content:'Circa 1,50 €.'}),chunk({},'stop')]);
   });
@@ -66,6 +69,7 @@ try{
     await new Promise(resolve=>{chat.start({user,chat:row,input:{parts:[{type:'text',text:'Quanto costa?'}],model:model.key,web:true},onEvent:event=>{events.push(event);if(event.type==='session.idle')resolve();}}).catch(resolve);});
     const rows=await messages.all(row.id);
     assert.equal(calls,2,'the model calls the search tool once and then answers');
+    assert.match(toolBody.tools[0].function.description,/solo quando la risposta dipende da informazioni aggiornate/);
     assert.equal(rows.at(-1).info.sources[0].url,'https://example.test/latte');assert.equal(rows.at(-1).info.images[0].url,'https://example.test/latte.jpg');
     assert.equal(rows.at(-1).parts[0].text,'Circa 1,50 €.');
     assert.ok(events.some(event=>event.type==='chat.search'&&event.properties.state==='done'));

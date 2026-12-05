@@ -28,7 +28,7 @@ Add-on Home Assistant che espone un assistente multimodale dentro il pannello la
 
 Dalla 0.5.0 **non usa più OpenCode come motore**. Non esiste `opencode serve`, non ci sono processi figli, shell, filesystem di progetto, LSP, snapshot o subagenti. Un solo processo Node gestisce tutto tramite l’AI SDK.
 
-- Add-on: `OpenCode HA`, slug `opencode_ha`, versione **0.7.0**, arch `aarch64` + `amd64`.
+- Add-on: `OpenCode HA`, slug `opencode_ha`, versione **0.7.1**, arch `aarch64` + `amd64`.
 - Repository pubblico: `https://github.com/kriptos1970/opencode-ha`, immagini su `ghcr.io/kriptos1970/opencode-ha-{arch}`.
 - Accesso solo via Ingress (`ingress: true`, porta 4096, entry `/mobile/`), identità dal Supervisor.
 - UI in italiano; identificatori e route in inglese.
@@ -40,7 +40,7 @@ Dalla 0.5.0 **non usa più OpenCode come motore**. Non esiste `opencode serve`, 
 OpenCodeHA/
 ├── AGENTS.md                    # contesto operativo, non è nella pagina store
 ├── README.md / README.it.md     # vetrina: badge, screenshot, installazione
-├── CHANGELOG.md                 # note di rilascio (0.7.0 in cima)
+├── CHANGELOG.md                 # note di rilascio (0.7.1 in cima)
 ├── ROADMAP.md                   # lavoro aperto e fuori perimetro
 ├── SECURITY.md / CONTRIBUTING.md / LICENSE (MIT)
 ├── repository.yaml              # repository add-on Home Assistant
@@ -214,7 +214,7 @@ Controllo sintattico rapido: `node --check <file>.mjs`. Prima di un rilascio, da
 
 **Modifica UI.** Intervenire su `index.html` + `app.js` + `style.css`; mantenere i dialoghi e le conferme, niente script inline, aggiungere il test se la logica è estraibile, controllare contrasto e viewport.
 
-**Reset 0.5.x.** Chiedere prima a Maurizio. Poi impostare `fresh_0_5_0` (backup) o `fresh_0_5_0_no_backup` (cancellazione) e riavviare. Il marcatore impedisce reset ripetuti. La 0.7.0 non richiede reset. Non eliminare `/data/backups` o i backup 0.3.1/0.4.x senza autorizzazione.
+**Reset 0.5.x.** Chiedere prima a Maurizio. Poi impostare `fresh_0_5_0` (backup) o `fresh_0_5_0_no_backup` (cancellazione) e riavviare. Il marcatore impedisce reset ripetuti. La 0.7.1 non richiede reset. Non eliminare `/data/backups` o i backup 0.3.1/0.4.x senza autorizzazione.
 
 ## 11. Trappole note
 
@@ -226,7 +226,7 @@ Controllo sintattico rapido: `node --check <file>.mjs`. Prima di un rilascio, da
 - La cronologia è paginata: la UI carica 50 messaggi e il pulsante «Carica messaggi precedenti» usa `before=<id>`.
 - Le foto non stanno mai in base64 nella cronologia: la UI usa `api/media/<id>` risolto con `document.baseURI`. Non usare URL assoluti.
 - Il modello deve leggere le immagini: se il predefinito non le legge, il server usa il primo modello visivo; senza modelli visivi risponde `400`. La UI non ha più il selettore.
-- Il tool web è disponibile quando `web_search_provider` è configurato; decide il modello. Non c’è un interruttore Web. Senza provider il modello non riceve la definizione del tool.
+- Il tool web è disponibile quando `web_search_provider` è configurato; decide il modello, ma non è il comportamento predefinito: cerca solo per dati aggiornati o su richiesta esplicita. Non c’è un interruttore Web. Senza provider il modello non riceve la definizione del tool.
 - Il modello non si cambia dalla chat: sceglierlo da `default_model` nella scheda Configurazione e riavviare l’add-on. La lista è statica per release: per un modello nuovo serve una nuova versione dell’add-on.
 - Le immagini web passano solo dal proxy `image-proxy.mjs`: non caricare URL remoti direttamente nella pagina. Il proxy rifiuta loopback, IP privati, formati non immagine e file oltre 5 MB.
 - Il renderer Markdown non usa HTML grezzo: ogni testo del modello è trattato come dato, link e immagini vengono validati.

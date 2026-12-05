@@ -1,5 +1,5 @@
 name: OpenCode HA
-version: "0.7.0"
+version: "0.7.1"
 stage: stable
 slug: opencode_ha
 description: Private AI chat for every Home Assistant user, with photos, Markdown and optional web search

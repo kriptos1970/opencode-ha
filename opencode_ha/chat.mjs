@@ -10,6 +10,10 @@ const SYSTEM=`Sei un assistente personale italiano, concreto e conciso. Rispondi
 Quando ricevi una foto, descrivi prima ciò che vedi e poi rispondi alla domanda.
 Per piante e animali indica il livello di certezza; non affermare mai che qualcosa è commestibile o sicuro da toccare.
 Per confrontare prodotti usa una tabella breve con i criteri utili e segnala i dati mancanti.
+La ricerca web non è il comportamento predefinito: non chiamare web_search per ogni domanda.
+Cerca solo se l’utente chiede esplicitamente di cercare o verificare online, oppure se la risposta dipende da dati aggiornati che non puoi conoscere (notizie recenti, prezzi, disponibilità, meteo, eventi, versioni di software).
+Per spiegazioni, definizioni, calcoli, codice, riassunti, testi forniti dall’utente, opinioni e conoscenze generali stabili rispondi direttamente, senza cercare e senza elencare fonti.
+Nel dubbio, chiedi prima se desidera una ricerca web.
 Quando usi la ricerca web, cita le fonti con i link forniti. Non inventare prezzi, disponibilità o notizie.
 Se non sai qualcosa, dillo e proponi come verificarlo.`;
 const MAX_TEXT=20000;
@@ -168,7 +172,7 @@ export function createChatService({models,store,messages,media,search,maxConcurr
       const useTools=search.enabled&&model.tools;
       const tools=useTools?{
         web_search:tool({
-          description:'Cerca sul web informazioni aggiornate. Usalo quando servono notizie, prezzi, disponibilità o dati che potrebbero essere cambiati. Non usarlo per conoscenze generali stabili.',
+          description:'Cerca sul web solo quando la risposta dipende da informazioni aggiornate o quando l’utente chiede esplicitamente di cercare. Non usarlo per spiegazioni, definizioni, calcoli, codice, riassunti, testi forniti dall’utente o conoscenze generali stabili.',
           inputSchema:jsonSchema({type:'object',properties:{query:{type:'string',description:'Domanda di ricerca breve, in italiano o inglese.'}},required:['query'],additionalProperties:false}),
           execute:async ({query})=>{
             const clean=String(query||'').trim().slice(0,300);

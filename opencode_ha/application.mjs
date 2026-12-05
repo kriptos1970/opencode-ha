@@ -2,7 +2,7 @@ import {problem} from './store.mjs';
 
 const DEFAULT_PROJECT={id:'default',name:'Personale',personal:true,owned:true,archived:false,shared:false,ownerName:''};
 
-export function createApplication({store,messages,media,chat,search,imageProxy,version='0.7.0',startedAt=Date.now()}){
+export function createApplication({store,messages,media,chat,search,imageProxy,version='0.7.1',startedAt=Date.now()}){
   const clients=new Set();
   const json=(res,status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
   function send(client,event){try{client.res.write('data: '+JSON.stringify(event)+'\n\n');}catch{clients.delete(client);try{client.res.end();}catch{}}}

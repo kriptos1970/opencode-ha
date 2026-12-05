@@ -7,7 +7,7 @@
 **Chat AI privata per ogni utente di Home Assistant, nella barra laterale.**<br>
 Conversazioni per persona, foto dal telefono, Markdown sicuro, ricerca web opzionale.
 
-[![Release](https://img.shields.io/badge/release-0.7.0-0d9488)](https://github.com/kriptos1970/opencode-ha/releases)
+[![Release](https://img.shields.io/badge/release-0.7.1-0d9488)](https://github.com/kriptos1970/opencode-ha/releases)
 [![CI](https://github.com/kriptos1970/opencode-ha/actions/workflows/ci.yml/badge.svg)](https://github.com/kriptos1970/opencode-ha/actions/workflows/ci.yml)
 [![Licenza](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Architetture](https://img.shields.io/badge/arch-aarch64%20%7C%20amd64-lightgrey)
@@ -38,7 +38,8 @@ shell e filesystem. OpenCode HA non è nessuno dei tre.
 - **Risposte leggibili.** Titoli, tabelle, blocchi di codice, link, URL automatici e immagini
   passano da un parser Markdown; l’HTML grezzo non viene mai iniettato.
 - **Ricerca quando serve.** Con una chiave Tavily, Brave, Exa o DuckDuckGo il modello riceve il
-  tool `web_search` e decide; fonti e immagini trovate compaiono sotto la risposta.
+  tool `web_search`, ma lo usa solo se la risposta richiede dati aggiornati o se chiedi di cercare.
+  Fonti e immagini compaiono sotto la risposta solo quando la ricerca è stata davvero usata.
 - **Le chiavi restano sul server.** Nel browser non finisce nulla: né le chiavi dei provider, né il
   token del Supervisor.
 
@@ -95,11 +96,10 @@ contenere la memoria.
 
 ## Stato, senza illusioni
 
-Versione **0.7.0**, in uso su un’installazione reale, con 19 file di test che non richiedono rete
-né chiavi. Quello che resta aperto è in [ROADMAP.md](ROADMAP.md): l’interfaccia è solo in italiano e
-la 0.7.0 deve ancora passare il collaudo dell’installazione in un clic e dell’aggiornamento dalla
-0.6.0. Le verifiche manuali dell’interfaccia si fanno in Safari e nell’app Home Assistant su iPhone
-fisico: le anteprime responsive locali non bastano.
+Versione **0.7.1**, in uso su un’installazione reale, con 19 file di test che non richiedono rete
+né chiavi. Resta da fare il collaudo dell’installazione in un clic e dell’aggiornamento dalla
+0.6.0, elencato in [ROADMAP.md](ROADMAP.md). Le verifiche manuali dell’interfaccia si fanno in
+Safari e nell’app Home Assistant su iPhone fisico: le anteprime responsive locali non bastano.
 
 ## Documentazione
 
