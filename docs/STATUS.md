@@ -13,9 +13,10 @@
 | Asset dello store | `icon.png` 128×128 e `logo.png` 250×100 generati da `scripts/make-brand-assets.py`. |
 | Opzioni | `translations/it.yaml` e `translations/en.yaml` allineate alle chiavi di `config.yaml`. |
 | Versione | Allineata in `config.yaml`, `package.json`, footer, `gateway.mjs`, `application.mjs`, log di avvio e `CHANGELOG.md`. |
-| CI su GitHub (0.7.0) | Job *Tests and release checks* verde sul commit della 0.7.0; la 0.7.1 passa gli stessi test in locale. |
-| Immagini GHCR (0.7.0) | Workflow *Publish add-on images* completato per `aarch64` e `amd64`, tag `0.7.0` e `latest`. |
-| Release (0.7.0) | Tag `v0.7.0` pubblicato con `opencode-ha-0.7.0.zip` (110 KB) e `.sha256`, note prese dal CHANGELOG. |
+| CI su GitHub (0.7.1) | Job *Tests and release checks* verde sul commit della 0.7.1. |
+| Immagini GHCR (0.7.1) | Workflow *Publish add-on images* completato per `aarch64` e `amd64`, tag `0.7.1` e `latest`; accesso anonimo verificato. |
+| Release (0.7.1) | Tag `v0.7.1` pubblicato con archivio, `.sha256` e note prese dal CHANGELOG. |
+| Installazione | Aggiornamento in place dalla 0.7.0 alla 0.7.1 sull’istanza reale; app avviata e log `OpenCode HA 0.7.1: assistente pronto`. |
 
 ## Cosa manca prima di dichiararla matura
 
@@ -24,8 +25,6 @@
 - **Aggiornamento dalla 0.6.0** con dati reali: chat, foto e cestino devono restare intatti.
 - **Safari e iPhone fisico** dopo la 0.7.1: apertura del pannello, invio di una foto, tastiera,
   zoom e gesti di swipe. Le catture headless non sostituiscono questa prova.
-- **Pubblicazione della 0.7.1**: push, workflow *Publish add-on images* per `aarch64` e `amd64`,
-  poi tag `v0.7.1` con archivio e checksum.
 - **Package GHCR pubblici**: al primo push i package nascono privati e l’accesso anonimo risponde `401`. Vanno resi pubblici da GitHub → Packages → *opencode-ha-aarch64* e *opencode-ha-amd64* → Package settings → Change visibility. Senza questo passaggio l’installazione in un clic chiede credenziali.
 - **Badge del repository**: il link `my.home-assistant.io` va aperto una volta per confermare che
   l’URL sia codificato correttamente e che il dialogo del repository compaia.

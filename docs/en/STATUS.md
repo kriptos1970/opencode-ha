@@ -15,16 +15,17 @@
   aligned with `config.yaml`.
 - Version aligned across `config.yaml`, `package.json`, the interface footer, `gateway.mjs`,
   `application.mjs`, the startup log and `CHANGELOG.md`.
-- CI green on GitHub for the 0.7.0 commit, publish workflow completed for `aarch64` and `amd64`
-  with tags `0.7.0` and `latest`, release `v0.7.0` published with the source zip and its checksum.
+- CI green on GitHub for the 0.7.1 commit, publish workflow completed for `aarch64` and `amd64`
+  with tags `0.7.1` and `latest` (anonymous access checked), release `v0.7.1` published with the
+  source zip, its checksum and the changelog notes.
+- In-place update from 0.7.0 to 0.7.1 on the real instance; the app is started and the log reads
+  `OpenCode HA 0.7.1: assistente pronto`.
 
 ## Not verified yet
 
 - One-click installation from the add-on store on a clean Home Assistant, including the GHCR pull.
 - Update from 0.6.0 with real chats, photos and trash.
 - Safari and a physical iPhone after 0.7.1: panel, photo upload, keyboard, zoom, swipe.
-- 0.7.1 publication: push, the *Publish add-on images* workflow for `aarch64` and `amd64`, then the
-  `v0.7.1` tag with archive and checksum.
 - GHCR packages are private on first push (anonymous access returns `401`). Make
   `opencode-ha-aarch64` and `opencode-ha-amd64` public in GitHub → Packages → Package settings →
   Change visibility, otherwise the one-click install asks for credentials.
